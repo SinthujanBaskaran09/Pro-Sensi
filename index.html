@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE FIRE ESPORTS | SENSITIVITY V2 (200 SCALE)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #0d0d0d;
+            --primary-red: #ff0000;
+            --glow-red: #ff3c3c;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #222;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            background-image: radial-gradient(circle at 50% 50%, #1a0000 0%, #050505 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- ESPORTS HEADER --- */
+        header {
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        /* --- SEARCH SECTION --- */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .config-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .config-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--primary-red);
+            box-shadow: 0 0 15px var(--primary-red);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 30px;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .search-wrapper { position: relative; }
+
+        .search-input {
+            width: 100%;
+            background: #151515;
+            border: 1px solid #333;
+            padding: 18px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-input:focus { border-color: var(--primary-red); }
+
+        .suggest-box {
+            position: absolute;
+            top: 100%; left: 0; right: 0;
+            background: #0d0d0d;
+            border: 1px solid #333;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+        }
+
+        .suggest-item {
+            padding: 15px;
+            border-bottom: 1px solid #1a1a1a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .suggest-item:hover { background: #ff0000; color: #fff; }
+
+        /* --- RESULTS (200 SCALE) --- */
+        .results-panel { opacity: 0.1; transition: 0.5s; filter: grayscale(1); }
+        .results-panel.active { opacity: 1; filter: grayscale(0); }
+
+        .device-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .sensi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: #080808;
+            border: 1px solid #222;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #333;
+        }
+
+        .active .stat-box { border-bottom-color: var(--primary-red); }
+
+        .stat-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        .fire-button-box {
+            margin-top: 30px;
+            background: rgba(255,0,0,0.1);
+            border: 1px dashed var(--primary-red);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .fire-button-box h4 { font-family: 'Orbitron'; margin-bottom: 5px; }
+        .fire-button-box span { font-size: 2rem; color: #fff; font-weight: 900; }
+
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PRO<span>SENSI</span></div>
+        <div class="tagline">M   A   R   I   N   E   S      4   X
+
+    <div class="container">
+        <div class="config-panel">
+            <h2>SEARCH_DEVICE</h2>
+            <div class="search-wrapper">
+                <input type="text" id="devInput" class="search-input" placeholder="Type Phone Name (e.g. Samsung A11)" onkeyup="doSearch()">
+                <div id="suggestBox" class="suggest-box"></div>
+            </div>
+            <p style="margin-top: 20px; color: #555; font-size: 0.8rem;">*Sensi automatically calibrated for the 200 Update.</p>
+        </div>
+
+        <div class="results-panel" id="resPanel">
+            <div class="device-title" id="resName">DETECTING_HARDWARE...</div>
+            
+            <div class="sensi-grid">
+                <div class="stat-box">
+                    <span class="stat-label">General</span>
+                    <div class="stat-value" id="s-gen">0</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Red Dot</span>
+                    <div class="stat-value" id="s-red">0</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">2x Scope</span>
+                    <div class="stat-value" id="s-2x">0</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">4x Scope</span>
+                    <div class="stat-value" id="s-4x">0</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Sniper</span>
+                    <div class="stat-value" id="s-awm">0</div>
+                </div>
+            </div>
+
+            <div class="fire-button-box">
+                <h4>RECOMMENDED FIRE BUTTON</h4>
+                <span id="res-btn">--</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Professional fixed data for the new 200 Sensi Update
+        const database = [
+            { name: "Samsung Galaxy A10", gen: 195, red: 190, x2: 185, x4: 180, awm: 80, btn: "55%" },
+            { name: "Samsung Galaxy A11", gen: 200, red: 195, x2: 190, x4: 185, awm: 85, btn: "52%" },
+            { name: "Samsung Galaxy A20", gen: 198, red: 192, x2: 188, x4: 184, awm: 75, btn: "50%" },
+            { name: "Samsung Galaxy A30", gen: 190, red: 185, x2: 180, x4: 175, awm: 70, btn: "48%" },
+            { name: "Samsung Galaxy S23 Ultra", gen: 185, red: 175, x2: 170, x4: 165, awm: 60, btn: "45%" },
+            { name: "Samsung Galaxy S24 Ultra", gen: 180, red: 170, x2: 165, x4: 160, awm: 55, btn: "42%" },
+            { name: "iPhone 11", gen: 175, red: 165, x2: 160, x4: 155, awm: 50, btn: "40%" },
+            { name: "iPhone 12", gen: 180, red: 170, x2: 165, x4: 160, awm: 55, btn: "42%" },
+            { name: "iPhone 13", gen: 185, red: 175, x2: 170, x4: 165, awm: 60, btn: "45%" },
+            { name: "iPhone 14 Pro", gen: 190, red: 180, x2: 175, x4: 170, awm: 65, btn: "45%" },
+            { name: "Redmi Note 12 Pro", gen: 195, red: 188, x2: 185, x4: 180, awm: 75, btn: "47%" },
+            { name: "Redmi 9A", gen: 200, red: 200, x2: 195, x4: 190, awm: 90, btn: "58%" },
+            { name: "Realme C55", gen: 200, red: 195, x2: 190, x4: 185, awm: 80, btn: "50%" },
+            { name: "Vivo Y20", gen: 200, red: 198, x2: 195, x4: 190, awm: 85, btn: "55%" }
+        ];
+
+        function doSearch() {
+            const input = document.getElementById('devInput').value.toLowerCase();
+            const box = document.getElementById('suggestBox');
+            box.innerHTML = '';
+            
+            if (input.length < 1) {
+                box.style.display = 'none';
+                return;
+            }
+
+            const matches = database.filter(d => d.name.toLowerCase().includes(input));
+            
+            if (matches.length > 0) {
+                matches.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'suggest-item';
+                    div.innerText = item.name;
+                    div.onclick = () => selectDevice(item);
+                    box.appendChild(div);
+                });
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        function selectDevice(device) {
+            document.getElementById('devInput').value = device.name;
+            document.getElementById('suggestBox').style.display = 'none';
+            
+            // Set Data
+            document.getElementById('resName').innerText = device.name + " // ESPORTS TUNED";
+            document.getElementById('s-gen').innerText = device.gen;
+            document.getElementById('s-red').innerText = device.red;
+            document.getElementById('s-2x').innerText = device.x2;
+            document.getElementById('s-4x').innerText = device.x4;
+            document.getElementById('s-awm').innerText = device.awm;
+            document.getElementById('res-btn').innerText = device.btn;
+
+            // Activate Panel
+            document.getElementById('resPanel').classList.add('active');
+        }
+
+        // Close search on click outside
+        document.addEventListener('click', (e) => {
+            if (e.target.id !== 'devInput') document.getElementById('suggestBox').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
